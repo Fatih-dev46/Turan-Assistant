@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🐺 Turan-Assistant
+#  Turan-Assistant
 
 ### Intelligent Linux Terminal AI Assistant
 
