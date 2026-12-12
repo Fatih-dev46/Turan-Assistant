@@ -1,244 +1,303 @@
 # Turan-Assistant
 
-**Turan-Assistant** is a Linux-focused terminal AI assistant built to help users handle real tasks efficiently from the command line. It is designed as a practical, tool-using assistant that can support file operations, terminal workflows, system inspection, web access, QR code generation, and lightweight automation.
+> **A Linux-first terminal AI assistant built for practical work, real tools, and fast execution.**
 
-Turan is not meant to be a generic chat bot. It is built to behave like a direct, capable, and context-aware terminal companion for developers, power users, and Linux enthusiasts.
+Turan-Assistant is an open-source Linux terminal assistant designed to help users complete everyday technical tasks efficiently from the command line. It combines an AI-driven conversation layer with real utilities such as file operations, terminal commands, browser launching, QR code generation, memory logging, and simple encryption/decryption workflows.
 
----
-
-## Features
-
-- **Linux terminal assistant** with a direct, practical interaction style
-- **Tool-based workflow** for real task execution instead of fake confirmations
-- **File operations**
-  - read files
-  - create text files
-  - update existing files
-- **Terminal command execution** through the host shell
-- **Web browser launching** from the assistant
-- **System awareness**
-  - OS detection
-  - current directory inspection
-  - directory listing
-- **QR code generation** in terminal
-- **File encryption / decryption utilities**
-- **Session memory support** through `memory.txt`
-- **Config-driven setup** for easy customization
-- **Built for Linux** with terminal-first usage in mind
+Turan is built to feel like a capable terminal companion rather than a generic chatbot. It is meant for users who prefer direct answers, practical actions, and a clean Linux workflow.
 
 ---
 
-## Why this project exists
+## ✨ Highlights
 
-Turan-Assistant was created as a practical Linux AI assistant for everyday technical work. The goal is to combine a smart assistant experience with real utility tools so the user can complete tasks faster from the terminal.
-
-Instead of being only a chat interface, Turan is designed to act like a working assistant:
-- it can inspect system information,
-- interact with files,
-- assist with automation,
-- and maintain useful context over time.
-
----
-
-## Requirements
-
-Make sure you have:
-
-- Python 3.10+ recommended
-- A Linux system
-- A valid Google AI Studio API key
-- The required Python packages installed from `requirements.txt`
+- **Linux-focused** terminal assistant
+- **AI-powered** with configurable model and system instruction
+- **Tool-based execution** instead of pretending actions happened
+- **File management support**
+- **Terminal command execution**
+- **Browser launching**
+- **QR code generation**
+- **Local memory support** via `memory.txt`
+- **Encryption / decryption utilities**
+- **Config-driven setup**
+- **Open-source and customizable**
 
 ---
 
-## Installation
+## 📌 What Turan Can Do
 
-### 1. Clone the repository
+Turan is designed to handle useful terminal and system tasks such as:
+
+- reading files
+- creating text files
+- appending content to files
+- executing shell commands
+- opening links in a web browser
+- generating QR codes in the terminal
+- detecting operating system information
+- showing the current working directory
+- listing directory contents
+- saving useful context into `memory.txt`
+- encrypting and decrypting supported files
+
+---
+
+## 🧠 Project Philosophy
+
+Turan is not just a chat interface.
+
+The goal of this project is to create a terminal assistant that:
+
+- understands user intent,
+- uses tools when needed,
+- keeps useful context,
+- responds clearly and directly,
+- and stays practical for Linux users.
+
+The personality is intentionally designed to be confident, technical, and efficient without becoming noisy or overly complicated.
+
+---
+
+## 🖥️ Requirements
+
+Before running the project, make sure you have:
+
+- **Python 3.10+** recommended
+- A **Linux environment**
+- A valid **Google AI Studio API key**
+- The required Python packages from `requirements.txt`
+
+---
+
+## 📦 Installation
+
+### 1) Clone the repository
 
 ```bash
 git clone https://github.com/Fatih-dev46/Turan-Assistant.git
 cd Turan-Assistant
 ```
 
-### 2. Create a virtual environment
+### 2) Create a virtual environment
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 3. Install dependencies
+### 3) Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Create your `config.json`
+### 4) Configure the project
 
-Create a `config.json` file in the project root and add your settings.
+Open `config.json` and set your own values for:
 
-> Do **not** commit real API keys or private secrets to GitHub.
+- `api_key`
+- `model`
+- `system_instruction`
+- `model_memory_file`
+- `key_cryption`
 
-Example:
+> Do **not** publish real secrets in a public repository.
+
+---
+
+## ⚙️ Configuration
+
+The project is controlled through `config.json`.
+
+### Example structure
 
 ```json
 {
   "api_key": "YOUR_GOOGLE_AI_STUDIO_API_KEY",
   "model": "gemini-3.5-flash-lite",
-  "system_instruction": "Your system instruction here...",
+  "system_instruction": "Your custom system instruction here...",
   "model_memory_file": "memory.txt",
   "key_cryption": "YOUR_ENCRYPTION_KEY"
 }
 ```
 
+### `system_instruction`
+This value defines how Turan behaves, speaks, and responds.  
+You can customize it to make Turan more:
+
+- formal
+- direct
+- technical
+- friendly
+- strict
+- concise
+- Linux-oriented
+
+### `memory.txt`
+This file is used to store helpful long-term context.  
+On first run, it can be empty and will grow as the assistant learns useful information during use.
+
 ---
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 Turan-Assistant/
-├── main.py
+├── LICENSE
+├── README.md
 ├── config.json
+├── main.py
 ├── memory.txt
-├── requirements.txt
-└── README.md
+└── requirements.txt
 ```
 
 ### File overview
 
 - **`main.py`**  
-  Main application file. Starts the assistant and contains the core tool functions.
+  Main application file. Contains the core assistant logic and tool functions.
 
 - **`config.json`**  
-  Stores API settings, model selection, system instructions, memory file name, and encryption key.
+  Stores API settings, model selection, system instructions, memory file path, and encryption key.
 
 - **`memory.txt`**  
-  Local memory log file used for long-term context storage.
+  Local memory log used for storing useful long-term context.
 
 - **`requirements.txt`**  
-  Lists the Python dependencies needed to run the project.
+  Lists all external Python dependencies required by the project.
+
+- **`LICENSE`**  
+  Project license file.
 
 - **`README.md`**  
-  Project documentation.
+  Documentation for installation, configuration, and usage.
 
 ---
 
-## Core Capabilities
+## 🚀 Usage
 
-### File tools
-Turan can work with local files in a practical way:
-- read existing files
-- create new files
-- append or update file content
-
-### Terminal tools
-Turan can run shell commands through the Linux terminal, which makes it useful for system checks, quick automation, and development tasks.
-
-### Web access
-The assistant can open browser links directly when needed.
-
-### QR code generation
-Turan can generate QR codes and display them in the terminal.
-
-### Encryption / decryption
-The project includes basic file encryption and decryption utilities for supported workflows.
-
-### Memory support
-The assistant can store useful long-term context in `memory.txt` to improve future interactions.
-
----
-
-## Usage
-
-Run the assistant with:
+After setup, run the assistant with:
 
 ```bash
 python3 main.py
 ```
 
-After launch, interact with Turan in the terminal and ask it to perform supported tasks.
+Then interact with Turan from the terminal.
 
-Example use cases:
+### Example use cases
 
-- check current system information
-- inspect a directory
-- read or create a text file
+- check your current directory
+- inspect a file
+- create a text file
+- run a shell command
 - open a website
 - generate a QR code
-- encrypt or decrypt supported files
-- store useful context in memory
+- store useful notes into memory
+- encrypt or decrypt a supported file
 
 ---
 
-## Configuration Notes
+## 🔧 Core Features
 
-### `system_instruction`
-This project uses a customizable system instruction to shape Turan’s behavior and communication style.
+### 1. File Tools
+Turan can work with files directly from the terminal.  
+This includes reading, creating, and updating text-based content.
 
-A good system instruction should:
-- keep the assistant direct and capable
-- preserve a strong terminal-agent personality
-- remain professional and practical
-- avoid being overly restrictive or overly aggressive
-- stay consistent with the project’s Linux-first identity
+### 2. Terminal Tools
+The assistant can execute shell commands when needed, making it useful for Linux automation and system tasks.
 
-### `memory.txt`
-`memory.txt` is intended for local context storage. On GitHub, it can remain empty by default.
+### 3. Browser Support
+Turan can open web links automatically when a task requires it.
 
-### Security reminder
-Never upload real secrets to public repositories:
-- API keys
-- private tokens
-- private encryption keys
-- personal credentials
+### 4. QR Code Generation
+The project includes terminal-based QR code generation for fast sharing and quick access workflows.
 
-Use placeholders in public repo files.
+### 5. Memory Support
+`memory.txt` is used to keep useful long-term context such as:
 
----
+- user preferences
+- project notes
+- recurring tasks
+- useful system information
+- important development details
 
-## Roadmap
-
-Possible future improvements:
-
-- richer terminal command handling
-- better error recovery
-- improved memory management
-- command history support
-- safer tool permission controls
-- more structured logging
-- modular tool architecture
-- richer Linux system inspection features
+### 6. Encryption / Decryption
+Turan includes file encryption and decryption utilities for supported workflows.
 
 ---
 
-## Contributing
+## 🔐 Security Notes
+
+For safety and good open-source practice:
+
+- never commit real API keys
+- never publish private secrets
+- keep sensitive values outside public repositories
+- use placeholder values in examples
+- review your `config.json` before pushing changes
+
+---
+
+## 🧪 Development Notes
+
+This project is designed to be easy to extend.
+
+Possible future improvements include:
+
+- more advanced tool routing
+- better session memory management
+- improved error handling
+- structured logging
+- modular command handling
+- additional Linux system utilities
+- safer permission checks for privileged actions
+- more polished terminal UI behavior
+
+---
+
+## 🧱 Design Goals
+
+Turan-Assistant focuses on:
+
+- speed
+- clarity
+- utility
+- Linux compatibility
+- direct interaction
+- practical assistant behavior
+
+The goal is to keep the assistant useful without making it bloated.
+
+---
+
+## 🤝 Contributing
 
 Contributions are welcome.
 
-If you want to improve the project:
+If you plan to improve the project:
+
 1. Fork the repository
 2. Create a feature branch
 3. Make your changes
-4. Test the project
-5. Submit a pull request
+4. Test thoroughly
+5. Open a pull request
 
-Please keep the project’s Linux-terminal identity and practical design in mind when contributing.
+Please keep the Linux-terminal identity and practical style of the project in mind.
 
 ---
 
-## License
+## 📄 License
 
 This project is licensed under the **MIT License**.
 
 ---
 
-## Developer
+## 👤 Author
 
-Developed by **Fatih**  
+**Fatih**  
 GitHub: [Fatih-dev46](https://github.com/Fatih-dev46)
 
 ---
 
-## Acknowledgements
+## 🙌 Acknowledgements
 
-Special thanks to everyone who supports open-source development, Linux tools, terminal-based workflows, and practical AI assistants.
+Thanks to everyone who supports open-source development, Linux workflows, and practical AI tools.
