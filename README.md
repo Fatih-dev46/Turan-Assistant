@@ -1,5 +1,7 @@
 <div align="center">
 
+# Announcement: Turan Assistant for Windows will arrive on December 31st. This time, the program won't be broken.
+
 #  Turan-Assistant
 
 ### Intelligent Linux Terminal AI Assistant
