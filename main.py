@@ -173,11 +173,12 @@ def update_file(file_name: str, content: str) -> str:
         return f"File save or append error: {e}"
 
 def export_chat():
+    global chat_logs
     timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     file_name = "chat" + "_" + timestamp + ".txt"
     create_text_file(file_name, content="")
     for logs in chat_logs:
-        update_file(file_name, logs + + "\n")
+        update_file(file_name, logs + "\n")
     return file_name
 
 print("\033[0;38;2;180;185;195m  \033[0;38;2;240;245;255m▄▄▄▄▄▄▄▄▄▄\033[0;38;2;180;185;195m   \033[0;38;2;240;245;255m█▄\033[0;38;2;180;185;195m    \033[0;38;2;240;245;255m▄▄\033[0;38;2;180;185;195m    \033[0;38;2;240;245;255m▄▄▄▄▄\033[0;38;2;180;185;195m       \033[0;38;2;240;245;255m▄▄▄▄▄▄\033[0;38;2;180;185;195m   \033[0;38;2;240;245;255m▄▄▄\033[0;38;2;180;185;195m \033[0;38;2;240;245;255m▄▄▄▄\033[0;38;2;180;185;195m          \033[0;38;2;240;245;255m▄▄▄▄▄▄\033[0;38;2;180;185;195m   \033[0;38;2;240;245;255m▄▄▄▄▄▄▄\033[0;38;2;180;185;195m    \033[0;38;2;240;245;255m▄\033[0;38;2;180;185;195m    \033[0;38;2;240;245;255m▄▄▄▄▄▄▄\033[0;38;2;180;185;195m      \033[0;38;2;240;245;255m▄▄▄▄▄▄▄▄▄▄\033[0;38;2;180;185;195m     \033[0;38;2;240;245;255m▄▄▄▄▄▄\033[0;38;2;180;185;195m   \033[0;38;2;240;245;255m▄▄▄\033[0;38;2;180;185;195m \033[0;38;2;240;245;255m▄▄▄▄\033[0;38;2;180;185;195m     \033[0;38;2;240;245;255m▄▄▄▄▄▄▄▄▄▄\033[0;38;2;180;185;195m  \033[0m")
@@ -287,6 +288,7 @@ def main() -> None:
             print(Fore.WHITE + "@tokens " + Fore.MAGENTA + "- Shows token stats" + Style.RESET_ALL)
             print(Fore.WHITE + "@memory     " + Fore.MAGENTA + "- Shows memory file" + Style.RESET_ALL)
             print(Fore.WHITE + "@clear     " + Fore.MAGENTA + "- Clear terminal" + Style.RESET_ALL)
+            print(Fore.WHITE + "@export_chat     " + Fore.MAGENTA + "- Saves your chat to a file" + Style.RESET_ALL)
             continue
 
         if question.strip() == "@export_chat":
@@ -304,7 +306,7 @@ def main() -> None:
 
         timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         print(Fore.CYAN+"="*200)
-        print(Fore.YELLOW+f"[{timestamp}] {Fore.LIGHTMAGENTA_EX}Liatte:{Style.RESET_ALL} {reply}")
+        print(Fore.YELLOW+f"[{timestamp}] {Fore.LIGHTMAGENTA_EX}Turan:{Style.RESET_ALL} {reply}")
         print(Fore.YELLOW+f"[Tokens] Input: {input_tokens} | Output: {output_tokens} | Turn: {turn_tokens} | Total: {total_used_tokens} {Style.RESET_ALL}")
         chat_logs.append(timestamp)
         chat_logs.append(reply)
